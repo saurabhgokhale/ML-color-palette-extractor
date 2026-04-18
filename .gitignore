@@ -1,0 +1,23 @@
+# Model artifacts -- regenerate by running notebooks/color_palette.ipynb
+model/*.json
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*.egg-info/
+dist/
+build/
+.env
+
+# Node
+node_modules/
+.next/
+out/
+frontend/.next/
+frontend/out/
+frontend/public/model/
+
+# OS
+.DS_Store
+Thumbs.db
