@@ -9,9 +9,12 @@ export default function InputPanel({
   currentK,
   currentInertia,
   loading,
+  error,
   onImageSelect,
   onKChange,
   onRerun,
+  presets,
+  onPresetClick,
 }) {
   const fileInputRef = useRef(null);
 
@@ -77,11 +80,33 @@ export default function InputPanel({
         <span className="text-sm font-bold text-gray-900 w-6 text-right">{currentK}</span>
       </div>
 
+      {/* Preset "Break It" buttons (UI-07) */}
+      {presets && presets.length > 0 && (
+        <div className="flex gap-2 mt-4 flex-wrap">
+          <span className="text-xs text-gray-400 self-center mr-1">Try:</span>
+          {presets.map((p) => (
+            <button
+              key={p.filename}
+              onClick={() => onPresetClick(p.filename)}
+              disabled={loading}
+              className="px-3 py-1.5 text-sm rounded-full border border-gray-300 hover:bg-gray-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
+      )}
+
       {/* Loading state */}
       {loading && !rgbCentroids && (
         <div className="bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-500 text-sm text-center animate-pulse mt-4">
           Extracting palette...
         </div>
+      )}
+
+      {/* Error display */}
+      {error && (
+        <p className="text-sm text-red-600 mt-2">{error}</p>
       )}
 
       {/* Palette display */}
