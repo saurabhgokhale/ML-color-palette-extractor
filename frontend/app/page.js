@@ -7,7 +7,7 @@ import HowItWorks from "./components/HowItWorks";
 
 const PRESETS = [
   { filename: "sunset.jpg", label: "Sunset" },
-  { filename: "solid_red.png", label: "Solid Color" },
+  { filename: "solid_color.jpg", label: "Solid Color" },
   { filename: "grayscale.jpg", label: "Grayscale" },
   { filename: "rainbow.jpg", label: "Rainbow" },
 ];
